@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Room by the Hour</title>
+  <style>
+    :root { --bg:#0f172a; --text:#0f172a; --card:#ffffff; --brand:#111827; --accent:#4f46e5;}
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial; color: var(--text); background: #f8fafc; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+    header { padding: 28px 20px; background: #0b1220; color: white; }
+    header .container { display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-weight: 700; letter-spacing: .2px; }
+    .hero { padding: 48px 0; color: white; background: #0b1220; }
+    .hero h1 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 8px; }
+    .hero p { margin: 0; color: #cbd5e1; }
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; }
+    .card { grid-column: span 6; background: var(--card); border:1px solid #e2e8f0; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+    .card img { width:100%; height: 220px; object-fit: cover; display:block; }
+    .pad { padding: 16px; }
+    h3 { margin: 0 0 6px; font-size: 18px; }
+    .muted { color:#64748b; font-size: 14px; }
+    .row { display:flex; align-items:center; justify-content: space-between; gap: 10px; }
+    .price { font-weight: 700; }
+    .btnbar { display:flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .btn { display:inline-block; padding: 10px 14px; border-radius: 12px; text-decoration:none; color:white; background: var(--brand); font-weight:600; }
+    .btn.alt { background: var(--accent); }
+    footer { padding: 28px 0; color:#64748b; }
+    .howto { background:white; border:1px solid #e2e8f0; border-radius:16px; padding: 16px; margin-top: 28px; }
+    code { background:#0b122012; padding: 2px 6px; border-radius: 8px; }
+    @media (max-width: 900px) { .card { grid-column: span 12; } }
+  </style>
+
+  <!-- Booking widget embed (Calendly-style). Replace links below with your own. -->
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+</head>
+<body>
+  <!--
+    HOW THIS WORKS (no coding):
+    1) Create booking pages for each room using a scheduling tool (e.g., Calendly or Cal.com).
+       - Set the event duration to 60 minutes (hourly). Enable payment with Stripe inside the scheduling tool if available.
+       - Pro tip: Create one separate Google Calendar per room; connect it in your scheduling tool to block overlaps.
+    2) Copy your booking link for each room and replace the URLs in the buttons below (data-url attributes).
+    3) (Optional) Create Stripe Payment Links for each room/hour and paste them into the Pay Now buttons.
+    4) Publish: drag this file to Netlify Drop, or upload to GitHub Pages. Done.
+  -->
+  <header>
+    <div class="container">
+      <div class="brand">Room by the Hour</div>
+      <a class="btn alt" href="mailto:you@example.com">Contact</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Book rooms by the hour — fast</h1>
+      <p>Pick a room, choose a time, pay, and you’re in. No apps, no logins.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid">
+      <!-- Room 1 -->
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1600&q=60&auto=format&fit=crop" alt="Room photo">
+        <div class="pad">
+          <div class="row">
+            <h3>Bright Meeting Room</h3>
+            <div class="price">€25/hr</div>
+          </div>
+          <p class="muted">Seats 6 • Whiteboard • Coffee</p>
+          <div class="btnbar">
+            <a class="btn" href="#" onclick="Calendly.initPopupWidget({ url: 'https://calendly.com/YOUR_HANDLE/room-1?hide_event_type_details=1' }); return false;">Book this room</a>
+            <!-- Optional direct payment (only if NOT using payments inside the booking tool) -->
+            <a class="btn alt" href="https://buy.stripe.com/YOUR_PAYMENT_LINK_ROOM1" target="_blank" rel="noopener">Pay now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Room 2 -->
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=1600&q=60&auto=format&fit=crop" alt="Room photo">
+        <div class="pad">
+          <div class="row">
+            <h3>Quiet Studio Space</h3>
+            <div class="price">€18/hr</div>
+          </div>
+          <p class="muted">Podcast friendly • Acoustic panels</p>
+          <div class="btnbar">
+            <a class="btn" href="#" onclick="Calendly.initPopupWidget({ url: 'https://calendly.com/YOUR_HANDLE/room-2?hide_event_type_details=1' }); return false;">Book this room</a>
+            <a class="btn alt" href="https://buy.stripe.com/YOUR_PAYMENT_LINK_ROOM2" target="_blank" rel="noopener">Pay now</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="howto">
+      <h3 style="margin-top:0">How to make this your website</h3>
+      <ol>
+        <li><strong>Create booking links</strong> in a scheduling tool (one link per room). Enable Stripe payments there to charge on booking.</li>
+        <li><strong>Replace the links</strong> in the “Book this room” buttons (look for <code>Calendly.initPopupWidget</code> URLs).</li>
+        <li>(Optional) If you don’t take payment inside the booking flow, paste your <strong>Stripe Payment Link</strong> into the “Pay now” buttons.</li>
+        <li><strong>Publish</strong> this file:<br>
+          • Easiest: Netlify Drop — drag & drop this file to go live.<br>
+          • Or GitHub Pages — create a repo, upload this file as <code>index.html</code>, enable Pages in repo settings.
+        </li>
+        <li><strong>Prevent double-booking</strong>: connect each room to its own Google Calendar in your scheduling tool so it blocks overlapping appointments.</li>
+      </ol>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">© Your Business Name</div>
+  </footer>
+</body>
+</html>
